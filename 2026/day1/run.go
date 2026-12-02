@@ -2,6 +2,7 @@ package day1
 
 import (
 	"adventofcode/util"
+	"bytes"
 )
 
 type StuffCount struct {
@@ -9,15 +10,16 @@ type StuffCount struct {
 	Count int
 }
 
-func Parse(path string) map[int]int {
+func parse(input []byte) map[int]int {
 	hits := make(map[int]int)
-	for line := range util.FileScanner(path) {
-		hits[util.QuickAtoi(line)]++
+	for line := range bytes.Lines(input) {
+		hits[util.QuickAtoi(string(bytes.TrimSpace(line)))]++
 	}
 	return hits
 }
 
-func Part1(hits map[int]int) int {
+func Part1(input []byte) int {
+	hits := parse(input)
 	h := util.NewHeap(func(a, b StuffCount) bool { return a.Count > b.Count })
 	for id, c := range hits {
 		h.Push(StuffCount{id, c})
@@ -30,7 +32,8 @@ func Part1(hits map[int]int) int {
 	return res
 }
 
-func Part2(hits map[int]int) int {
+func Part2(input []byte) int {
+	hits := parse(input)
 	h := util.NewHeap(func(a, b StuffCount) bool { return a.Count < b.Count })
 	for id, c := range hits {
 		h.Push(StuffCount{id, c})

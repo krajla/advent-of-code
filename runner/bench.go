@@ -2,26 +2,31 @@ package runner
 
 import (
 	"fmt"
+	"log"
+	"os"
 	"time"
 )
 
 type Runner func(day int, path string)
 
-func Run[In, Out any](name string, parse func() In, solve func(In) Out) {
+func Run[Out any](name string, read time.Duration, input []byte, solve func([]byte) Out) {
 	t0 := time.Now()
-	in := parse()
+	out := solve(input)
 	t1 := time.Now()
-	out := solve(in)
-	t2 := time.Now()
-	fmt.Printf("%s: %v | io+parse %v | solve %v | total %v\n",
-		name, out, t1.Sub(t0), t2.Sub(t1), t2.Sub(t0))
+	fmt.Printf("%s: %v | io read %v | solve %v\n", name, out, read, t1.Sub(t0))
 }
 
-func Day[In, Out any](parse func(path string) In, parts ...func(In) Out) Runner {
+func Day[Out any](parts ...func(input []byte) Out) Runner {
 	return func(day int, path string) {
+		t0 := time.Now()
+		input, err := os.ReadFile(path)
+		if err != nil {
+			log.Fatal(err)
+		}
+		read := time.Since(t0)
 		for i, part := range parts {
 			name := fmt.Sprintf("Day%d Pt%d", day, i+1)
-			Run(name, func() In { return parse(path) }, part)
+			Run(name, read, input, part)
 		}
 	}
 }
