@@ -65,6 +65,9 @@ func FileScanner(path string) iter.Seq[string] {
 				return
 			}
 		}
+		if scanner.Err() != nil {
+			return
+		}
 	}
 }
 
