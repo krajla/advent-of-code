@@ -11,6 +11,7 @@ import (
 
 func Main(days map[int]Runner) {
 	ex := flag.Bool("ex", false, "use example.txt instead of input.txt")
+	bench := flag.Bool("bench", false, "benchmark each part with testing.Benchmark")
 	flag.Parse()
 
 	file := "input.txt"
@@ -37,6 +38,6 @@ func Main(days map[int]Runner) {
 	}
 
 	for _, day := range selected {
-		days[day](day, fmt.Sprintf("./day%d/%s", day, file))
+		days[day](day, fmt.Sprintf("./day%d/%s", day, file), *bench)
 	}
 }
