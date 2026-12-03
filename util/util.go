@@ -2,6 +2,7 @@ package util
 
 import (
 	"bufio"
+	"bytes"
 	"iter"
 	"log"
 	"os"
@@ -67,6 +68,24 @@ func FileScanner(path string) iter.Seq[string] {
 		}
 		if scanner.Err() != nil {
 			return
+		}
+	}
+}
+
+// Lines splits input into lines, no alloc
+func Lines(input []byte) iter.Seq2[int, []byte] {
+	return func(yield func(int, []byte) bool) {
+		rest := input
+		for n := 0; len(rest) > 0; n++ {
+			line := rest
+			if i := bytes.IndexByte(rest, '\n'); i >= 0 {
+				line, rest = rest[:i], rest[i+1:]
+			} else {
+				rest = nil
+			}
+			if !yield(n, line) {
+				return
+			}
 		}
 	}
 }
