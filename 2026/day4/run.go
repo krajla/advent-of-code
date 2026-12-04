@@ -28,7 +28,7 @@ func check(set, in []byte) bool {
 func Part1(input []byte) int {
 	res := 0
 	for _, line := range util.Lines(input) {
-		for i := len(line); i > 0; i-- {
+		for i := 1; i <= len(input); i++ {
 			if check(line[:i], line) {
 				res += i
 				break
