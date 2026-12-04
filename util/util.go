@@ -127,3 +127,15 @@ func CmpRange(a, b Range) int {
 func (a Range) Overlaps(b Range) bool {
 	return a.Start <= b.End && a.End >= b.Start
 }
+
+// DeleteByte removes every c from s in place and returns the shortened slice, no alloc
+func DeleteByte(s []byte, c byte) []byte {
+	n := 0
+	for _, b := range s {
+		if b != c {
+			s[n] = b
+			n++
+		}
+	}
+	return s[:n]
+}
