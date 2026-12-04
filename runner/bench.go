@@ -21,17 +21,26 @@ func Run[Out any](name string, read time.Duration, input []byte, solve func([]by
 func Bench[Out any](name string, read time.Duration, input []byte, solve func([]byte) Out) {
 	out := solve(bytes.Clone(input))
 	buf := make([]byte, len(input))
+
+	// StopTimer and StartTimer read memstats with a stop-the-world on each call,
+	// which makes fast parts take minutes, so the copy is timed with the solve
+	// and subtracted after.
+	const copies = 1000
+	t0 := time.Now()
+	for range copies {
+		copy(buf, input)
+	}
+	cp := time.Since(t0) / copies
+
 	r := testing.Benchmark(func(b *testing.B) {
 		b.ReportAllocs()
 		for b.Loop() {
-			b.StopTimer()
 			copy(buf, input)
-			b.StartTimer()
 			solve(buf)
 		}
 	})
 	fmt.Printf("%s: %v | io read %v | solve %v/op %d B/op %d allocs/op (n=%d)\n",
-		name, out, read, time.Duration(r.NsPerOp()), r.AllocedBytesPerOp(), r.AllocsPerOp(), r.N)
+		name, out, read, time.Duration(r.NsPerOp())-cp, r.AllocedBytesPerOp(), r.AllocsPerOp(), r.N)
 }
 
 func Day[Out any](parts ...func(input []byte) Out) Runner {
