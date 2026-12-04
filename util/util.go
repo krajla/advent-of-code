@@ -132,8 +132,8 @@ func (a Range) Overlaps(b Range) bool {
 func DeleteByte(s []byte, c byte) []byte {
 	n := 0
 	for _, b := range s {
+		s[n] = b
 		if b != c {
-			s[n] = b
 			n++
 		}
 	}
