@@ -1,0 +1,20 @@
+[
+  {
+    "label": "2026: example",
+    "adapter": "Delve",
+    "request": "launch",
+    "mode": "debug",
+    "program": "$ZED_WORKTREE_ROOT/2026",
+    "cwd": "$ZED_WORKTREE_ROOT/2026",
+    "args": ["-ex"]
+  },
+  {
+    "label": "2026: input",
+    "adapter": "Delve",
+    "request": "launch",
+    "mode": "debug",
+    "program": "$ZED_WORKTREE_ROOT/2026",
+    "cwd": "$ZED_WORKTREE_ROOT/2026",
+    "args": []
+  }
+]
